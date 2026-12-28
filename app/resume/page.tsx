@@ -30,29 +30,38 @@ export default function ResumePage() {
           {/* Container for the PDF viewer and download link */}
           <div className="p-4">
             {/* Information bar for the PDF file */}
-            <div className="flex items-center justify-between p-3 mb-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-              <div className="flex items-center">
-                <svg className="w-8 h-8 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:mb-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div className="flex items-center min-w-0">
+                <svg className="shrink-0 w-8 h-8 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
                 </svg>
                 <div>
-                  <p className="font-medium">{resumeFileName}</p>
+                  <p className="font-medium break-all">{resumeFileName}</p>
                   <p className="text-sm text-secondary">PDF Document • {getResumeSizeLabel()}</p>
                 </div>
               </div>
-              <a
-                href={RESUME_PATH}
-                download
-                className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition-colors text-sm"
-              >
-                Download
-              </a>
+              <div className="flex gap-2">
+                <a
+                  href={RESUME_PATH}
+                  className="sm:hidden px-4 py-2 border border-gray-300 rounded text-sm"
+                >
+                  Open
+                </a>
+                <a
+                  href={RESUME_PATH}
+                  download
+                  className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition-colors text-sm"
+                >
+                  Download
+                </a>
+              </div>
             </div>
 
-            {/* Embedded PDF viewer */}
-            <div className="border border-gray-200 rounded-lg overflow-hidden dark:border-gray-600">
+            {/* Embedded PDF viewer; phone browsers render PDFs poorly inline, so they get the Open link */}
+            <div className="hidden sm:block border border-gray-200 rounded-lg overflow-hidden dark:border-gray-600">
               <iframe
                 src={RESUME_PATH}
+                loading="lazy"
                 className="w-full h-[800px]"
                 title={`${SITE_NAME} Resume`}
               />
