@@ -22,7 +22,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </span>
       )}
       <p className="tracking-tight text-secondary mb-2">{project.description}</p>
-      <div className="flex gap-4 text-sm">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {project.status === 'wip' && <span className="text-orange-500">Work in progress!</span>}
         {PROJECT_LINKS.map(({ key, label }) => {
           const href = project[key];
@@ -49,7 +49,7 @@ export function ProjectCard({ project }: { project: Project }) {
           className="block mt-3 rounded-lg border border-neutral-200 dark:border-neutral-700 overflow-hidden hover:border-orange-500 dark:hover:border-orange-500 transition-colors"
         >
           {preview.image && (
-            <img src={preview.image} alt="Preview" className="w-full h-64 object-cover" />
+            <img src={preview.image} alt="Preview" className="w-full h-48 sm:h-64 object-cover" />
           )}
           <div className="p-3">
             <p className="text-sm font-semibold">{preview.title}</p>
