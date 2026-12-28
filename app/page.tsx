@@ -11,7 +11,7 @@ import { ORGANIZATIONS } from '@/data/organizations';
 function CompanyLink({ href, logo, children }: { href: string; logo: string; children: ReactNode }) {
   return (
     <a href={href} className="group whitespace-nowrap">
-      <Image src={logo} alt="" width={16} height={16} className="mr-1.5 inline-block rounded-sm align-[-3px]" />
+      <Image src={logo} alt="" width={16} height={16} className="mr-1.5 inline-block rounded-sm align-[-3px] transition-transform duration-200 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1 motion-reduce:transition-none" />
       <span className="border-b border-neutral-400 group-hover:border-foreground">{children}</span>
     </a>
   );
